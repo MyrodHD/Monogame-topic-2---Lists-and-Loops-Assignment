@@ -1,0 +1,123 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using System;
+using System.Collections.Generic;
+
+namespace Monogame_topic_2___Lists_and_Loops_Assignment
+{
+    public class Game1 : Game
+    {
+        private GraphicsDeviceManager _graphics;
+        private SpriteBatch _spriteBatch;
+
+        public Game1()
+        {
+            _graphics = new GraphicsDeviceManager(this);
+            Content.RootDirectory = "Content";
+            IsMouseVisible = true;
+        }
+
+        Rectangle window;
+
+        Random generator;
+
+        Texture2D kitchenBackgroundTexture;
+
+        List<Rectangle> fruitRect;
+
+        List<Texture2D> fruitTexture;
+        List<Texture2D> textures;
+
+        MouseState mouseState;
+        KeyboardState keyboardState;
+
+        protected override void Initialize()
+        {
+            // TODO: Add your initialization logic here
+
+            window = new Rectangle (0, 0, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+
+            fruitRect = new List<Rectangle>();
+            
+            fruitTexture = new List<Texture2D>();
+            textures = new List<Texture2D>();
+
+            generator = new Random();
+            Rectangle temp;
+
+            for (int i = 0; i < 8; i++)
+            {
+                bool intersection = false;
+
+                do
+                {
+
+                    temp = new Rectangle(generator.Next(window.Width - 25),
+                        generator.Next(window.Height - 25), 25, 25);
+
+                    foreach (Rectangle existingRect in fruitRect)
+                    {
+                        if (temp.Intersects(existingRect))
+                        {
+                            intersection = true;
+                            break;
+                        }
+                    }
+                } while (intersection);
+                fruitRect.Add(temp);
+
+            }
+
+            
+            base.Initialize();
+        }
+
+        protected override void LoadContent()
+        {
+            _spriteBatch = new SpriteBatch(GraphicsDevice);
+
+            // TODO: use this.Content to load your game content here
+
+            kitchenBackgroundTexture = Content.Load<Texture2D>("Images/Kitchen_Background");
+
+            for (int i = 1; i <= 8; i++)
+                textures.Add(Content.Load<Texture2D>("Images/16-bit-fruit" + i));
+
+            for (int i = 0; i < fruitRect.Count; i++)
+                fruitTexture.Add(textures[generator.Next(textures.Count)]);
+
+        }
+
+        protected override void Update(GameTime gameTime)
+        {
+            mouseState = Mouse.GetState();
+            keyboardState = Keyboard.GetState();
+
+            if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
+                Exit();
+
+            // TODO: Add your update logic here
+
+            base.Update(gameTime);
+        }
+
+        protected override void Draw(GameTime gameTime)
+        {
+            GraphicsDevice.Clear(Color.CornflowerBlue);
+
+            // TODO: Add your drawing code here
+
+            _spriteBatch.Begin();
+
+            _spriteBatch.Draw(kitchenBackgroundTexture, window, Color.White);
+
+            for (int i = 0; i < fruitRect.Count; i++)
+                _spriteBatch.Draw(fruitTexture[i], fruitRect[i], Color.White);
+
+            _spriteBatch.End();
+
+            base.Draw(gameTime);
+        }
+    }
+}
