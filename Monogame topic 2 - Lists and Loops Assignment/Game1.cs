@@ -31,6 +31,9 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
 
         MouseState mouseState;
         KeyboardState keyboardState;
+        KeyboardState previousKeyboardState;
+
+        Rectangle newRectangle;
 
         protected override void Initialize()
         {
@@ -93,13 +96,46 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
         {
             mouseState = Mouse.GetState();
             keyboardState = Keyboard.GetState();
+            previousKeyboardState = Keyboard.GetState();
 
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
 
             // TODO: Add your update logic here
 
+            
+
+            if (keyboardState.IsKeyDown(Keys.E))
+            {
+                for (int i = 0; i < 1; i++)
+                {
+                   newRectangle = new Rectangle(generator.Next(window.Width - 25),
+                        generator.Next(window.Height - 25), 25, 25);
+
+                    fruitRect.Add(newRectangle);
+                    fruitTexture.Add(textures[generator.Next(textures.Count)]);
+                    i++;
+                }
+
+            }
+
+            if (mouseState.LeftButton == ButtonState.Pressed)
+            {
+                for (int i = 0; i < fruitRect.Count; i++)
+                {
+                     if (fruitRect[i].Contains(mouseState.Position))
+                     {
+                         fruitRect.RemoveAt(i);
+                         fruitTexture.RemoveAt(i);
+                         i--;
+                     }
+                }
+            }
+            
+            
+
             base.Update(gameTime);
+            
         }
 
         protected override void Draw(GameTime gameTime)
