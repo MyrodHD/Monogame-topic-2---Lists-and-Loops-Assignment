@@ -11,12 +11,20 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
 
+        enum ScreenState
+        {
+            Intro,
+            MainScreen
+        }
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
         }
+
+        ScreenState screenState;
 
         Rectangle window;
 
@@ -34,6 +42,11 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
         KeyboardState previousKeyboardState;
 
         Rectangle newRectangle;
+
+        SpriteFont pointFont;
+        int score;
+
+        string message;
 
         protected override void Initialize()
         {
@@ -72,7 +85,11 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
 
             }
 
-            
+            score = 0;
+            screenState = ScreenState.Intro;
+
+            message = "Press Enter to start, Get 5000 points to exit the program. Points are earned from clicking fruit.";
+
             base.Initialize();
         }
 
@@ -90,6 +107,8 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
             for (int i = 0; i < fruitRect.Count; i++)
                 fruitTexture.Add(textures[generator.Next(textures.Count)]);
 
+            pointFont = Content.Load<SpriteFont>("Fonts/ScoreFont");
+
         }
 
         protected override void Update(GameTime gameTime)
@@ -103,36 +122,52 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
 
             // TODO: Add your update logic here
 
-            
-
-            if (keyboardState.IsKeyDown(Keys.E))
+            if (screenState == ScreenState.Intro)
             {
-                for (int i = 0; i < 1; i++)
+                message = "Press Enter to start, Get 5000 points to exit the program. Points are earned from clicking fruit.";
+                if (mouseState.LeftButton == ButtonState.Pressed || keyboardState.IsKeyDown(Keys.Enter))
                 {
-                   newRectangle = new Rectangle(generator.Next(window.Width - 25),
-                        generator.Next(window.Height - 25), 25, 25);
+                    screenState = ScreenState.MainScreen;
+                }
+            }
 
-                    fruitRect.Add(newRectangle);
-                    fruitTexture.Add(textures[generator.Next(textures.Count)]);
-                    i++;
+            if (screenState == ScreenState.MainScreen)
+            {
+
+                if (keyboardState.IsKeyDown(Keys.E))
+                {
+                    for (int i = 0; i < 1; i++)
+                    {
+                        newRectangle = new Rectangle(generator.Next(window.Width - 25),
+                             generator.Next(window.Height - 25), 25, 25);
+
+                        fruitRect.Add(newRectangle);
+                        fruitTexture.Add(textures[generator.Next(textures.Count)]);
+                        i++;
+                    }
+
+                }
+
+                if (mouseState.LeftButton == ButtonState.Pressed)
+                {
+                    for (int i = 0; i < fruitRect.Count; i++)
+                    {
+                        if (fruitRect[i].Contains(mouseState.Position))
+                        {
+                            fruitRect.RemoveAt(i);
+                            fruitTexture.RemoveAt(i);
+                            i--;
+                            score += 100;
+                        }
+                    }
+                }
+
+                if (score >= 5000)
+                {
+                    Exit();
                 }
 
             }
-
-            if (mouseState.LeftButton == ButtonState.Pressed)
-            {
-                for (int i = 0; i < fruitRect.Count; i++)
-                {
-                     if (fruitRect[i].Contains(mouseState.Position))
-                     {
-                         fruitRect.RemoveAt(i);
-                         fruitTexture.RemoveAt(i);
-                         i--;
-                     }
-                }
-            }
-            
-            
 
             base.Update(gameTime);
             
@@ -146,10 +181,20 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
 
             _spriteBatch.Begin();
 
-            _spriteBatch.Draw(kitchenBackgroundTexture, window, Color.White);
+            if (screenState == ScreenState.Intro)
+            {
+                _spriteBatch.DrawString(pointFont, $"{message}", new Vector2(25,200), Color.Yellow);
+            }
+            if (screenState == ScreenState.MainScreen)
+            {
 
-            for (int i = 0; i < fruitRect.Count; i++)
-                _spriteBatch.Draw(fruitTexture[i], fruitRect[i], Color.White);
+                _spriteBatch.Draw(kitchenBackgroundTexture, window, Color.White);
+
+                for (int i = 0; i < fruitRect.Count; i++)
+                    _spriteBatch.Draw(fruitTexture[i], fruitRect[i], Color.White);
+
+                _spriteBatch.DrawString(pointFont, $"Points: {score}", new Vector2(25, 0), Color.Yellow);
+            }
 
             _spriteBatch.End();
 
