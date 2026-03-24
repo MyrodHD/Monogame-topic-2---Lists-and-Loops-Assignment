@@ -32,7 +32,7 @@
 /processorParam:TextureFormat=Color
 /build:Images/16-bit-fruit1.png
 
-#begin Images/16-bit-fruit2.jpg
+#begin Images/16-bit-fruit2.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -42,9 +42,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/16-bit-fruit2.jpg
+/build:Images/16-bit-fruit2.png
 
-#begin Images/16-bit-fruit3.jpg
+#begin Images/16-bit-fruit3.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -54,7 +54,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/16-bit-fruit3.jpg
+/build:Images/16-bit-fruit3.png
 
 #begin Images/16-bit-fruit4.png
 /importer:TextureImporter
@@ -80,7 +80,7 @@
 /processorParam:TextureFormat=Color
 /build:Images/16-bit-fruit5.png
 
-#begin Images/16-bit-fruit6.jpg
+#begin Images/16-bit-fruit6.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -90,9 +90,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/16-bit-fruit6.jpg
+/build:Images/16-bit-fruit6.png
 
-#begin Images/16-bit-fruit7.jpg
+#begin Images/16-bit-fruit7.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -102,9 +102,9 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/16-bit-fruit7.jpg
+/build:Images/16-bit-fruit7.png
 
-#begin Images/16-bit-fruit8.jpg
+#begin Images/16-bit-fruit8.png
 /importer:TextureImporter
 /processor:TextureProcessor
 /processorParam:ColorKeyColor=255,0,255,255
@@ -114,7 +114,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:Images/16-bit-fruit8.jpg
+/build:Images/16-bit-fruit8.png
 
 #begin Images/Kitchen_Background.jpg
 /importer:TextureImporter

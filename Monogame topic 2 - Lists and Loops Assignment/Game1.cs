@@ -70,7 +70,7 @@ namespace Monogame_topic_2___Lists_and_Loops_Assignment
                 {
 
                     temp = new Rectangle(generator.Next(window.Width - 25),
-                        generator.Next(window.Height - 25), 25, 25);
+                        generator.Next(window.Height - 25), 40, 40);
 
                     foreach (Rectangle existingRect in fruitRect)
                     {
